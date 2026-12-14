@@ -1,7 +1,7 @@
 # Site ayarları
 title: Araçlar
-description: Ahmet Zahid Demirciler'in Türk dili ve edebiyatı çalışmaları için hazırladığı küçük programlar.
-author: Ahmet Zahid Demirciler
+description: Türk dili ve edebiyatı çalışmaları için küçük programlar.
+author: ""
 lang: tr
 
 # Kendi alan adını bağlarsan baseurl boş kalır.
@@ -13,8 +13,6 @@ menu:
     url: /tarih-cevirici/
   - ad: Klavye Düzenleri
     url: /klavye/
-  - ad: Hakkımda
-    url: /hakkimda/
 
 defaults:
   - scope: { path: "" }
