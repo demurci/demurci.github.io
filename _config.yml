@@ -1,0 +1,23 @@
+# Site ayarları
+title: Araçlar
+description: Ahmet Zahid Demirciler'in Türk dili ve edebiyatı çalışmaları için hazırladığı küçük programlar.
+author: Ahmet Zahid Demirciler
+lang: tr
+
+# Kendi alan adını bağlarsan baseurl boş kalır.
+# Site kullaniciadi.github.io/araclar gibi bir alt adreste yayımlanacaksa: baseurl: "/araclar"
+baseurl: ""
+
+menu:
+  - ad: Tarih Çevirici
+    url: /tarih-cevirici/
+  - ad: Klavye Düzenleri
+    url: /klavye/
+  - ad: Hakkımda
+    url: /hakkimda/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: sayfa }
+
+exclude: [README.md, LICENSE]

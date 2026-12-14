@@ -1,0 +1,53 @@
+---
+layout: default
+title: Tarih Çevirici
+description: Hicrî, Milâdî, Malî/Rumî, İskender, İran, Celâlî, on iki hayvanlı Türk takvimi ve Anadolu halk takvimi arasında tarih çevirme aracı.
+css: cevirici.css
+---
+<section class="cv-hero">
+  <div class="wrap">
+    <h1>Tarih Çevirici</h1>
+    <p>Bir takvimde tarih girin. Öteki takvimlerdeki karşılıkları ve günün adı aşağıda gösterilir.</p>
+    <form class="cv-form" id="cv-form" autocomplete="off">
+      <div class="f-takvim"><label for="cv-takvim">Takvim</label><select id="cv-takvim"></select></div>
+      <div><label for="cv-gun">Gün</label><input id="cv-gun" type="number" inputmode="numeric" min="1" max="31" value="1"></div>
+      <div><label for="cv-ay">Ay</label><select id="cv-ay"></select></div>
+      <div><label for="cv-yil">Yıl</label><input id="cv-yil" type="number" inputmode="numeric" value="2026"></div>
+      <button class="cv-btn" type="button" id="cv-bugun">Bugün</button>
+    </form>
+    <p class="cv-err" id="cv-err" role="alert"></p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cv-gun" aria-live="polite"><b id="cv-gunadi"></b><span id="cv-ozet"></span></div>
+  <ul class="cv-list" id="cv-sonuc"></ul>
+
+  <section class="cv-yontem">
+    <h2>Hesap yöntemi</h2>
+    <dl>
+      <dt>Milâdî</dt>
+      <dd>Gregoryen takvim 15 Ekim 1582'de yürürlüğe girdi; daha önceki tarihler için Jülyen karşılık esas alınmalıdır. İkisi de ayrı satırda verilir.</dd>
+      <dt>Hicrî (Türkiye takvimi)</dt>
+      <dd>Diyanet İşleri Başkanlığının takvimlerinde uygulanan astronomik ölçüt kullanılır (Uluslararası Hicri Takvim Birliği Kongresi, İstanbul 2016). Dünyanın herhangi bir yerinde, 24:00 UTC'den önce, güneş battığında hilalin ufuktan yüksekliği en az 5°, Ay ile Güneş arasındaki açı en az 8° ise ertesi gün yeni ayın ilk günüdür. Bu şartlar 24:00'ten sonra yalnızca Amerika kıtasında karada sağlanıyorsa, kavuşum Yeni Zelanda'da fecirden önce olmuşsa yine ertesi gün ay başlar. Ay ve Güneş konumları J. Meeus'un algoritmalarıyla hesaplanır. Hesap, 2017–2026 yıllarında Diyanet'in ilan ettiği 36 ay başı ve bayram tarihiyle denendi; hepsi tuttu. Ölçüt eski tarihlere de uygulanır. Ancak eski dönemlerde ay başları bu şekilde belirlenmiyordu.</dd>
+      <dt>Hicrî (tablo hesabı)</dt>
+      <dd>Tarih çalışmalarında kullanılan aritmetik hesaptır: 1 Muharrem 1 = 16 Temmuz 622 (Jülyen), Cuma. Artık yıllar 30 yıllık devrin 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 ve 29. yıllarıdır. Hilâlin görülmesine (ru'yet) bağlı gerçek tarihle 1–2 gün fark olabilir. Hicrî gün akşam başlar; belgedeki tarih geceye aitse bir gün geriye bakın.</dd>
+      <dt>Malî / Rumî</dt>
+      <dd>Yıl, Jülyen yılından 584 çıkarılarak bulunur. <b>Mart başlı (eski hesap)</b> satırında gün ve ay her zaman Jülyen'dir; yıl 1 Mart'ta başlar, bu yüzden Kânunusani ve Şubat bir önceki yıla sayılır. 1917'den sonraki tarihler için de bu hesap sürdürülür (örneğin 30 Ekim 2026 = 17 Teşrinievvel 1442). <b>Ocak başlı (1917 sonrası hesap)</b> satırında yıl 1 Kânunusani'de başlar ve 1917 düzenlemesi uygulanır: 15 Şubat 1332'yi 1 Mart 1333 (= 1 Mart 1917) izledi, o tarihten sonra gün ve aylar Gregoryen'e eşittir. Malî takvim resmen 1 Mart 1256'da (13 Mart 1840) başladı, Rumî takvim 1926'da kaldırıldı. Bu aralığın dışındaki karşılıklar formülün uygulanmasından ibarettir.</dd>
+      <dt>İskender (Rûmî-İskenderî)</dt>
+      <dd>Selevkos devri takvimidir; Osmanlı takvimlerinde (ruznamelerde) "târîh-i İskenderî" adıyla geçer. Gün ve ay Jülyen'dir, aylar Süryanî adlarıyla anılır (Teşrîn-i evvel … Eylûl). Yıl 1 Teşrinievvel'de (1 Ekim) başlar. İlk yıl MÖ 312 sonbaharında başlar: Ekim–Aralık için yıl Jülyen yılına 312, öteki aylar için 311 eklenerek bulunur.</dd>
+      <dt>İran (Hicrî-i Şemsî)</dt>
+      <dd>Bugün İran'da kullanılan güneş takvimidir. Yıl Nevruz'da başlar. Yılbaşları K. Borkowski'nin algoritmasıyla hesaplanır (1–3177 yılları arası).</dd>
+      <dt>Celâlî</dt>
+      <dd>Melikşah adına düzenlenen takvimdir. Başlangıcı 15 Mart 1079 (Jülyen) kabul edilir. 12 ay 30'ar gündür; yıl sonuna 5 gün, artık yıllarda 6 gün (penceh) eklenir. Nevruz günü İran takviminin astronomik yılbaşından alınır. Bu bir yeniden kurgudur; tarihî kayıtlarla bir gün fark çıkabilir.</dd>
+      <dt>On iki hayvanlı Türk takvimi</dt>
+      <dd>Sıçan, Sığır, Pars, Tavşan, Ulu, Yılan, At, Koyun, Bicin, Tavuk, İt, Domuz. Osmanlı takvimlerindeki uygulamaya göre yıl Nevruz'da değişir. Çin takviminde ise yıl Ocak sonu ile Şubat arasında değişir.</dd>
+      <dt>Anadolu halk takvimi</dt>
+      <dd>Rumî (Jülyen) tarihlere bağlıdır. Hızır günleri 23 Nisan Rumî'de (6 Mayıs), Kasım günleri 26 Teşrinievvel Rumî'de (8 Kasım) başlar. Erbaîn 40 gün, Hamsîn 50 gün sürer. Cemreler 7, 14 ve 21 Şubat Rumî'de (20 ve 27 Şubat, 6 Mart; artık yıllarda 5 Mart) düşer. Parantez içindeki milâdî karşılıklar 1900–2099 yılları için geçerlidir.</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="{{ '/assets/js/takvim.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/hilal.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/cevirici.js' | relative_url }}"></script>
